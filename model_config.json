@@ -1,0 +1,28 @@
+{
+  "img_size": [
+    224,
+    224
+  ],
+  "threshold": 0.9399999999999998,
+  "class_names": [
+    "Normal",
+    "Pneumonia"
+  ],
+  "preprocessing": "mobilenet_v2",
+  "test_metrics": {
+    "auc": 0.979812661498708,
+    "accuracy": 0.9154929577464789,
+    "sensitivity": 0.8837209302325582,
+    "specificity": 0.9642857142857143,
+    "precision": 0.9743589743589743,
+    "confusion_matrix": {
+      "tn": 162,
+      "fp": 6,
+      "fn": 30,
+      "tp": 228
+    }
+  },
+  "full_test_auc": 0.9817554240631163,
+  "validation_auc": 0.992724129539027,
+  "validation_balanced_accuracy": 0.961648525943891
+}

@@ -1,0 +1,19 @@
+# Dataset — download separately from the Mendeley link in README.md
+CellData/
+
+# Training artifacts
+train_log.txt
+streamlit_log.txt
+
+# Uploaded image scratch file
+temp_image.jpg
+
+# Superseded model from the earlier from-scratch CNN
+pneumonia_model.h5
+pneumonia_model_backup.h5
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
