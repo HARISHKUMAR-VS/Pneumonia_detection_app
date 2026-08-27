@@ -1,4 +1,8 @@
-tensorflow==2.20.0
+# tensorflow-cpu rather than tensorflow: identical model behaviour on a
+# CPU-only host, without the bundled CUDA/GPU libraries that would otherwise
+# push the deployed app past Streamlit Community Cloud's 1 GB memory limit.
+# Use plain `tensorflow` instead if you want GPU support when training locally.
+tensorflow-cpu==2.20.0
 streamlit==1.51.0
 numpy==2.2.6
 pillow==12.0.0
