@@ -40,18 +40,38 @@ def preprocess(pil_image):
     return np.expand_dims(arr, axis=0)
 
 
+SAMPLES = {
+    "Normal": "samples/normal.jpeg",
+    "Bacterial pneumonia": "samples/bacterial.jpeg",
+    "Viral pneumonia": "samples/viral.jpeg",
+}
+
 uploaded_file = st.file_uploader(
     "Upload a frontal chest X-ray", type=["jpg", "jpeg", "png"]
 )
 
+# Most visitors will not have a chest X-ray to hand, so offer known examples
+# from the dataset's test split to make the app usable without one.
+st.write("…or try a sample X-ray:")
+columns = st.columns(len(SAMPLES))
+for column, (sample_label, sample_path) in zip(columns, SAMPLES.items()):
+    if column.button(sample_label, width="stretch"):
+        st.session_state["sample"] = sample_path
+
 if uploaded_file is not None:
+    st.session_state.pop("sample", None)
+
+image_source = uploaded_file or st.session_state.get("sample")
+
+if image_source is not None:
     try:
-        image = Image.open(uploaded_file)
-    except Exception:
+        image = Image.open(image_source)
+    except (FileNotFoundError, OSError):
         st.error("That file could not be read as an image.")
         st.stop()
 
-    st.image(image, caption="Uploaded X-ray", use_container_width=True)
+    caption = "Uploaded X-ray" if uploaded_file else "Sample X-ray from the test set"
+    st.image(image, caption=caption, width="stretch")
 
     pneumonia_prob = float(model.predict(preprocess(image), verbose=0)[0][1])
     is_pneumonia = pneumonia_prob >= THRESHOLD

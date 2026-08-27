@@ -93,7 +93,8 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Then open http://localhost:8501 and upload a frontal chest X-ray.
+Then open http://localhost:8501 and upload a frontal chest X-ray, or click one
+of the built-in sample X-rays in `samples/` to try it without supplying your own.
 
 To retrain from scratch (expects the dataset at `CellData/chest_xray/`):
 
@@ -112,3 +113,4 @@ the calibrated threshold and test metrics that the app reads at startup.
 | `train_model.py` | Training, calibration, and evaluation pipeline |
 | `pneumonia_model.keras` | Trained model |
 | `model_config.json` | Calibrated threshold, image size, test metrics |
+| `samples/` | Three test-set X-rays so the app can be tried without your own |
